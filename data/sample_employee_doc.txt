@@ -1,0 +1,7 @@
+Employee Verification Document
+
+Employee: John Doe
+Document Type: Identification & Contract
+Verification Status: Verified
+Date of Joining: 2026-11-27
+Issued by: Global HR Operations

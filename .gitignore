@@ -1,0 +1,21 @@
+# Dependency directories
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Test outputs, reports, screenshots and recorded videos
+output/
+downloads/
+*.webm
+*.png
+
+# Temporary scratch scripts and debug logs
+scratch/
+*.log
+
+# Operating system files
+Thumbs.db
+.DS_Store

@@ -1,0 +1,23 @@
+{
+  "name": "codeceptjs-learning",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "codeceptjs run",
+    "test:steps": "codeceptjs run --steps",
+    "test:ci": "codeceptjs run --steps",
+    "defs": "codeceptjs def",
+    "trace": "playwright show-trace"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "codeceptjs": "^4.2.6",
+    "dotenv": "^18.0.10",
+    "mocha-multi-reporters": "^1.5.2",
+    "mochawesome": "^8.1.1",
+    "mochawesome-report-generator": "^6.3.2",
+    "playwright": "^1.65.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

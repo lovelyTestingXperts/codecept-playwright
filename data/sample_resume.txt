@@ -1,0 +1,13 @@
+Curriculum Vitae / Resume
+
+Candidate: John Doe
+Position: Senior Quality Assurance Engineer
+Summary:
+Experienced QA Automation Engineer with 6+ years of expertise in CodeceptJS, Playwright, Selenium, and CI/CD pipelines.
+Proven track record in building scalable end-to-end test automation frameworks.
+
+Skills:
+- TypeScript, JavaScript, Python
+- CodeceptJS, Playwright, Cypress
+- Git, GitHub Actions, Docker, Jenkins
+- API Testing, Performance Testing, Security Testing

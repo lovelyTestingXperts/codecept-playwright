@@ -1,0 +1,77 @@
+name: End-to-End Test CI Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  e2e-tests:
+    name: Run Playwright E2E Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      # Step 1: Checkout codebase
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Setup Node.js with dependency caching
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      # Step 3: Install project dependencies
+      - name: Install Dependencies
+        run: npm ci
+
+      # Step 4: Install Playwright Chromium browser and Linux system dependencies
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      # Step 5: Execute CodeceptJS E2E Test Suite
+      # Configured with retries, video recording, tracing, and multi-reporting
+      - name: Run E2E Tests
+        run: npm run test:ci
+        env:
+          CI: true
+          HEADLESS: true
+          BASE_URL: ${{ secrets.BASE_URL || 'https://opensource-demo.orangehrmlive.com/' }}
+          ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME || 'Admin' }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD || 'admin123' }}
+          DEFAULT_TIMEOUT: 15000
+          NAVIGATION_TIMEOUT: 30000
+          RECORD_VIDEO: true
+          KEEP_VIDEO_ON_PASS: false
+          RECORD_TRACE: true
+          KEEP_TRACE_ON_PASS: false
+          TEST_RETRIES: 1
+          STEP_RETRIES: 2
+
+      # Step 6: Publish Test Results to GitHub Job Summary
+      - name: Publish Test Summary
+        if: always()
+        run: |
+          echo "### 📊 Playwright E2E Test Execution Summary" >> $GITHUB_STEP_SUMMARY
+          if [ -f "output/junit-report.xml" ]; then
+            echo "✅ JUnit XML report generated at \`output/junit-report.xml\`" >> $GITHUB_STEP_SUMMARY
+          fi
+          if [ -f "output/mochawesome.html" ]; then
+            echo "📄 Interactive HTML report generated at \`output/mochawesome.html\`" >> $GITHUB_STEP_SUMMARY
+          fi
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Download the **test-artifacts** archive below to view full reports, Playwright traces, failure videos, and screenshots." >> $GITHUB_STEP_SUMMARY
+
+      # Step 7: Upload Test Reports, Traces, Screenshots, and Videos
+      - name: Upload Test Artifacts (Reports, Traces & Videos)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-artifacts
+          path: |
+            output/
+          retention-days: 14

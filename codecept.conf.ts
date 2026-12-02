@@ -9,7 +9,7 @@ export const config: CodeceptJS.MainConfig = {
       browser: 'chromium',
       url: envConfig.baseUrl,
       show: !envConfig.browser.headless,
-      waitForNavigation: 'commit',
+      waitForNavigation: 'domcontentloaded',
       waitForTimeout: envConfig.timeouts.default,
       getPageTimeout: envConfig.timeouts.navigation,
       video: envConfig.browser.video,
@@ -20,15 +20,14 @@ export const config: CodeceptJS.MainConfig = {
   },
   include: {
     I: './steps_file.ts',
-    loginPage: './pages/loginPage.ts',
-    navigationPage: './pages/navigationPage.ts',
-    recruitmentPage: './pages/recruitmentPage.ts',
-    candidateWorkflowPage: './pages/candidateWorkflowPage.ts',
-    pimPage: './pages/pimPage.ts',
-    directoryPage: './pages/directoryPage.ts',
-    adminPage: './pages/adminPage.ts',
-    leavePage: './pages/leavePage.ts',
-    timePage: './pages/timePage.ts'
+    homePage: './pages/homePage.ts',
+    authPage: './pages/authPage.ts',
+    storefrontPage: './pages/storefrontPage.ts',
+    cartPage: './pages/cartPage.ts',
+    checkoutPage: './pages/checkoutPage.ts',
+    sellerOrderPage: './pages/sellerOrderPage.ts',
+    customerOrderPage: './pages/customerOrderPage.ts',
+    adminDashboardPage: './pages/adminDashboardPage.ts'
   },
   mocha: {
     reporter: 'mocha-multi-reporters',

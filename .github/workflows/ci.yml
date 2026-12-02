@@ -2,9 +2,9 @@ name: End-to-End Test CI Pipeline
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, GO-CART ]
   pull_request:
-    branches: [ main, master ]
+    branches: [ main, master, GO-CART ]
   workflow_dispatch:
 
 jobs:
@@ -40,15 +40,27 @@ jobs:
         env:
           CI: true
           HEADLESS: true
-          BASE_URL: ${{ secrets.BASE_URL || 'https://opensource-demo.orangehrmlive.com/' }}
-          ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME || 'Admin' }}
-          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD || 'admin123' }}
+          BASE_URL: ${{ secrets.BASE_URL || 'https://gocart.rakibhasansohag.com/' }}
+          CUSTOMER_EMAIL: ${{ secrets.CUSTOMER_EMAIL || 'user@email.com' }}
+          CUSTOMER_PASSWORD: ${{ secrets.CUSTOMER_PASSWORD || '123456789' }}
+          SELLER_A_EMAIL: ${{ secrets.SELLER_A_EMAIL || 'seller@email.com' }}
+          SELLER_A_PASSWORD: ${{ secrets.SELLER_A_PASSWORD || '123456789' }}
+          SELLER_A_STORE_NAME: Srank
+          SELLER_A_STORE_SLUG: srank
+          SELLER_A_PROFILE_ID: user_30S7DjMLpkKzoVplpjb8Pw6G51B
+          SELLER_B_EMAIL: ${{ secrets.SELLER_B_EMAIL || 'seller@email.com' }}
+          SELLER_B_PASSWORD: ${{ secrets.SELLER_B_PASSWORD || '123456789' }}
+          SELLER_B_STORE_NAME: lawyer
+          SELLER_B_STORE_SLUG: lawyer
+          UNOWNED_STORE_SLUG: crafted-compass
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL || 'admin@email.com' }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD || '123456789' }}
           DEFAULT_TIMEOUT: 15000
-          NAVIGATION_TIMEOUT: 30000
+          NAVIGATION_TIMEOUT: 45000
           RECORD_VIDEO: true
-          KEEP_VIDEO_ON_PASS: false
+          KEEP_VIDEO_ON_PASS: true
           RECORD_TRACE: true
-          KEEP_TRACE_ON_PASS: false
+          KEEP_TRACE_ON_PASS: true
           TEST_RETRIES: 1
           STEP_RETRIES: 2
 
@@ -64,7 +76,7 @@ jobs:
             echo "📄 Interactive HTML report generated at \`output/mochawesome.html\`" >> $GITHUB_STEP_SUMMARY
           fi
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Download the **test-artifacts** archive below to view full reports, Playwright traces, failure videos, and screenshots." >> $GITHUB_STEP_SUMMARY
+          echo "Download the **test-artifacts** archive below to view full reports, Playwright traces, videos, and screenshots." >> $GITHUB_STEP_SUMMARY
 
       # Step 7: Upload Test Reports, Traces, Screenshots, and Videos
       - name: Upload Test Artifacts (Reports, Traces & Videos)

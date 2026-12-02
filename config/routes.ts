@@ -1,43 +1,52 @@
 export const routes = {
+  home: '/',
   auth: {
-    login: '/web/index.php/auth/login'
+    login: '/sign-in',
+    signIn: '/sign-in',
+    signUp: '/sign-up',
+    register: '/sign-up'
   },
-  dashboard: {
-    index: '/web/index.php/dashboard/index'
+  stores: {
+    browse: '/stores',
+    storefront: (storeSlug: string) => `/store/${storeSlug}`
+  },
+  products: {
+    details: (productSlug: string) => `/product/${productSlug}`
+  },
+  cart: '/cart',
+  checkout: '/checkout',
+  order: {
+    details: (orderId: string) => `/order/${orderId}`
+  },
+  customer: {
+    account: '/profile',
+    orders: '/profile/orders',
+    returns: '/profile/returns',
+    returnDetails: (returnId: string) => `/profile/returns/${returnId}`
+  },
+  seller: {
+    dashboard: (storeSlug: string = 'srank') => `/dashboard/seller/stores/${storeSlug}`,
+    orders: (storeSlug: string = 'srank') => `/dashboard/seller/stores/${storeSlug}/orders`,
+    returns: (storeSlug: string = 'srank') => `/dashboard/seller/stores/${storeSlug}/returns`,
+    earnings: (storeSlug: string = 'srank') => `/dashboard/seller/stores/${storeSlug}/earnings`
   },
   admin: {
-    users: '/web/index.php/admin/viewSystemUsers',
-    jobTitles: '/web/index.php/admin/viewJobTitleList',
-    skills: '/web/index.php/admin/viewSkills'
-  },
-  pim: {
-    employeeList: '/web/index.php/pim/viewEmployeeList',
-    addEmployee: '/web/index.php/pim/addEmployee'
-  },
-  recruitment: {
-    candidates: '/web/index.php/recruitment/viewCandidates',
-    vacancies: '/web/index.php/recruitment/viewJobVacancy'
-  },
-  leave: {
-    leaveList: '/web/index.php/leave/viewLeaveList',
-    assignLeave: '/web/index.php/leave/assignLeave',
-    addEntitlement: '/web/index.php/leave/addLeaveEntitlement'
-  },
-  time: {
-    customers: '/web/index.php/time/viewCustomers',
-    employeeTimesheets: '/web/index.php/time/viewEmployeeTimesheet'
-  },
-  directory: {
-    index: '/web/index.php/directory/viewDirectory'
+    dashboard: '/dashboard/admin',
+    orders: '/dashboard/admin/orders',
+    returns: '/dashboard/admin/returns',
+    sellers: '/dashboard/admin/sellers',
+    sellerProfile: (sellerId: string) => `/dashboard/admin/sellers/${sellerId}`,
+    settlements: '/dashboard/admin/settlements',
+    coupons: '/dashboard/admin/coupons'
   }
 };
 
 export const modules = {
-  admin: 'Admin',
-  pim: 'PIM',
-  leave: 'Leave',
-  time: 'Time',
-  recruitment: 'Recruitment',
-  directory: 'Directory',
-  dashboard: 'Dashboard'
+  home: 'GoCart',
+  stores: 'Browse stores',
+  cart: 'Cart',
+  checkout: 'Checkout',
+  customerOrders: 'Orders',
+  sellerOrders: 'Orders',
+  adminDashboard: 'Admin Dashboard'
 };

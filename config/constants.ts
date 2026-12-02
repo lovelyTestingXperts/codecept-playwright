@@ -1,43 +1,61 @@
-export const filePaths = {
-  sampleResume: 'data/sample_resume.txt',
-  sampleEmployeeDoc: 'data/sample_employee_doc.txt'
+export const orderStatuses = {
+  pending: 'Pending',
+  accepted: 'Accepted',
+  processing: 'Processing',
+  readyForHandoff: 'Ready for handoff',
+  handedOff: 'Handed off',
+  confirmed: 'Confirmed'
 };
 
-export const candidateStatuses = {
-  initiated: 'Application Initiated',
-  shortlisted: 'Shortlisted',
-  interviewScheduled: 'Interview Scheduled',
-  interviewPassed: 'Interview Passed',
-  jobOffered: 'Job Offered',
-  hired: 'Hired'
+export const shipmentStatuses = {
+  awaitingReceipt: 'Awaiting receipt',
+  receivedAtHub: 'Received at hub',
+  readyForDispatch: 'Ready for dispatch',
+  inTransit: 'In transit',
+  outForDelivery: 'Out for delivery',
+  delivered: 'Delivered'
 };
 
-export const leaveStatuses = {
-  scheduled: 'Scheduled',
-  pendingApproval: 'Pending Approval',
-  taken: 'Taken'
+export const returnStatuses = {
+  requested: 'Requested',
+  approved: 'Approved',
+  awaitingShipment: 'Awaiting shipment',
+  received: 'Received',
+  refundPending: 'Refund pending',
+  refunded: 'Refunded',
+  rejected: 'Rejected'
 };
 
-export const workflowNotes = {
-  shortlist: 'Candidate shortlisted based on resume evaluation and skill match.',
-  interviewNotes: 'Technical framework architecture and automation assessment.',
-  interviewFeedback: 'Candidate demonstrated exceptional problem solving and automation framework architecture skills. Passed.',
-  jobOffer: 'Official employment offer letter issued to candidate.',
-  hiring: 'Offer accepted. Initiating onboarding and employee profile creation.',
-  leaveComments: 'Annual planned leave for automation sprint intermission.'
+export const returnActionValues = {
+  approved: 'APPROVED',
+  awaitingShipment: 'AWAITING_SHIPMENT',
+  received: 'RECEIVED',
+  refundPending: 'REFUND_PENDING',
+  refunded: 'REFUNDED',
+  issueRefund: 'REFUND'
 };
 
-export const departments = {
-  qualityAssurance: 'Quality Assurance',
-  engineering: 'Engineering',
-  technologyOperations: 'Technology Operations'
+export const paymentMethods = {
+  stripe: 'Stripe',
+  paypal: 'PayPal'
 };
 
-export const employmentStatuses = {
-  fullTimePermanent: 'Full-Time Permanent'
+export const paymentStatuses = {
+  succeeded: 'succeeded',
+  paid: 'Paid',
+  unpaid: 'Unpaid',
+  refunded: 'Refunded'
+};
+
+export const stripeTestCard = {
+  number: '4242424242424242',
+  expiry: '12/28',
+  cvc: '123',
+  zip: '90210'
 };
 
 export const userRoles = {
-  admin: 'Admin' as const,
-  ess: 'ESS' as const
+  customer: 'Customer',
+  seller: 'Seller',
+  admin: 'Admin'
 };
